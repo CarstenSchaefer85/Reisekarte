@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "trips": [
+    {
+      "id": "1",
+      "description": "Sommerreise mit Rom, Florenz und Venedig.",
+      "startDate": "2024-06-12",
+      "endDate": "2024-06-23",
+      "title": "Italien",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Rom",
+          "country": "Italien",
+          "latitude": 41.9028,
+          "longitude": 12.4964
+        },
+        {
+          "name": "Florenz",
+          "country": "Italien",
+          "latitude": 43.7696,
+          "longitude": 11.2558
+        },
+        {
+          "name": "Venedig",
+          "country": "Italien",
+          "latitude": 45.4408,
+          "longitude": 12.3155
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "description": "",
+      "startDate": "2023-04-03",
+      "endDate": "2023-04-17",
+      "title": "Japan",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Kyoto",
+          "country": "Japan",
+          "latitude": 35.0116,
+          "longitude": 135.7681
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "description": "",
+      "startDate": "2022-09-08",
+      "endDate": "2022-09-21",
+      "title": "Kanada",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Vancouver",
+          "country": "Kanada",
+          "latitude": 52.6177,
+          "longitude": -120.7407
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "description": "",
+      "startDate": "2021-08-18",
+      "endDate": "2021-08-29",
+      "title": "Griechenland",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Kreta",
+          "country": "Griechenland",
+          "latitude": 35.2401,
+          "longitude": 24.8093
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "description": "",
+      "startDate": "2019-05-05",
+      "endDate": "2019-05-12",
+      "title": "Portugal",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Lissabon",
+          "country": "Portugal",
+          "latitude": 38.699,
+          "longitude": -8.8353
+        }
+      ]
+    },
+    {
+      "id": "c8258ebe-414b-4029-9123-5c4f023e4914",
+      "description": "xxx",
+      "startDate": "2026-09-01",
+      "endDate": "2026-09-06",
+      "title": "Botswana",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Okavangodelta",
+          "country": "Botswana",
+          "latitude": -21.3893,
+          "longitude": 22.8758
+        }
+      ]
+    },
+    {
+      "id": "dcc7d997-ec76-4fa8-99e8-2286264d8f7f",
+      "description": "",
+      "startDate": "2026-09-13",
+      "endDate": "2026-09-26",
+      "title": "Frankreich",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Paris",
+          "country": "Frankreich",
+          "latitude": 48.5018,
+          "longitude": 2.4751
+        },
+        {
+          "name": "Tours",
+          "country": "Frankreich",
+          "latitude": 46.647,
+          "longitude": 0.6135
+        },
+        {
+          "name": "Orleans",
+          "country": "Frankreich",
+          "latitude": 47.4926,
+          "longitude": 2.091
+        }
+      ]
+    },
+    {
+      "id": "c62e1373-f3af-4b0b-b194-3bc3fd2030a3",
+      "title": "Frankreich",
+      "person": "Gemeinsam",
+      "startDate": "2026-09-01",
+      "endDate": "2026-09-02",
+      "description": "",
+      "places": [
+        {
+          "name": "Colmar",
+          "country": "",
+          "latitude": 48.2608,
+          "longitude": 7.5315
+        },
+        {
+          "name": "Dijon",
+          "country": "",
+          "latitude": 47.5891,
+          "longitude": 5.3846
+        },
+        {
+          "name": "Basel",
+          "country": "",
+          "latitude": 47.4837,
+          "longitude": 7.5885
+        }
+      ]
+    }
+  ]
+}
