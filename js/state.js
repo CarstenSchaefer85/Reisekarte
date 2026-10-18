@@ -16,6 +16,10 @@ export const state = {
   dragDist: 0
 };
 
+export function matchesFilter(person) {
+  return state.filter === "all" || (Array.isArray(state.filter) && state.filter.includes(person));
+}
+
 export const COLORS = {
   Carsten: "#d63c3c",
   Martina: "#2f6fd0",

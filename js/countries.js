@@ -1,4 +1,4 @@
-import { state } from "./state.js";
+import { state, matchesFilter } from "./state.js";
 import { projectLonLat, setMapStatus } from "./map.js";
 
 const $ = (id) => document.getElementById(id);
@@ -125,12 +125,12 @@ export function boxForTrip(trip) {
 
 function visibleTrips() {
   return state.trips
-    .filter((trip) => state.filter === "all" || trip.person === state.filter)
+    .filter((trip) => matchesFilter(trip.person))
     .sort((a, b) => b.startDate.localeCompare(a.startDate));
 }
 
 export function updateCountryHighlight() {
-  const points = visibleTrips().map((trip) => trip.places[0]).filter(Boolean);
+  const points = visibleTrips().flatMap((trip) => trip.places);
   if (!countryList.length) return;
 
   let count = 0;

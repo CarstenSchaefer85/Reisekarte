@@ -1,4 +1,4 @@
-import { state, COLORS, SVGNS } from "./state.js";
+import { state, COLORS, SVGNS, matchesFilter } from "./state.js";
 
 const $ = (id) => document.getElementById(id);
 let openTripCallback = null;
@@ -9,7 +9,7 @@ export function projectLonLat(lon, lat) {
 
 function visibleTrips() {
   return state.trips
-    .filter((trip) => state.filter === "all" || trip.person === state.filter)
+    .filter((trip) => matchesFilter(trip.person))
     .sort((a, b) => b.startDate.localeCompare(a.startDate));
 }
 
@@ -94,7 +94,8 @@ export function renderPins() {
 
   visibleTrips().forEach((trip) => {
     if (opened && trip.id === opened.id) return;
-    pins.append(makePin(trip, trip.places[0], "", !!opened));
+    const mainPlace = trip.places.find((place) => place.name === trip.mainPinPlace) || trip.places[0];
+    pins.append(makePin(trip, mainPlace, "", !!opened));
   });
 
   if (opened && opened.places.length > 1) {

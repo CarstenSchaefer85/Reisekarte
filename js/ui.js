@@ -1,4 +1,4 @@
-import { state, COLORS } from "./state.js";
+import { state, COLORS, matchesFilter } from "./state.js";
 import { renderPins, goHome, flyTo, startPicking } from "./map.js";
 import { updateCountryHighlight, boxForTrip } from "./countries.js";
 import { saveTrips, canEdit } from "./storage.js";
@@ -18,7 +18,7 @@ const placeLabel = (place) => place.country ? `${place.name}, ${place.country}` 
 
 export function visibleTrips() {
   return state.trips
-    .filter((trip) => state.filter === "all" || trip.person === state.filter)
+    .filter((trip) => matchesFilter(trip.person))
     .sort((a, b) => b.startDate.localeCompare(a.startDate));
 }
 
@@ -163,9 +163,23 @@ function addPlaceEditor(place = {}) {
 }
 
 export function setFilter(value) {
-  state.filter = value;
+  if (value === "all") {
+    state.filter = "all";
+  } else {
+    const selected = state.filter === "all" ? [] : [...state.filter];
+    const index = selected.indexOf(value);
+    if (index === -1) {
+      selected.push(value);
+    } else {
+      selected.splice(index, 1);
+    }
+    state.filter = selected.length ? selected : "all";
+  }
+
   document.querySelectorAll(".filter").forEach((button) => {
-    const active = button.dataset.filter === value;
+    const active = button.dataset.filter === "all"
+      ? state.filter === "all"
+      : Array.isArray(state.filter) && state.filter.includes(button.dataset.filter);
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", active);
   });
@@ -292,7 +306,7 @@ export function initUi() {
 
     saveTrips();
     $("tripDialog").close();
-    if (state.filter !== "all" && state.filter !== trip.person) {
+    if (state.filter !== "all" && !state.filter.includes(trip.person)) {
       setFilter("all");
     }
     renderAll();
@@ -300,7 +314,11 @@ export function initUi() {
   });
 
   document.querySelectorAll(".filter").forEach((button) => {
-    button.setAttribute("aria-pressed", button.dataset.filter === state.filter);
+    const active = button.dataset.filter === "all"
+      ? state.filter === "all"
+      : Array.isArray(state.filter) && state.filter.includes(button.dataset.filter);
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active);
   });
 }
 
