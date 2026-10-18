@@ -52,16 +52,18 @@ function makePin(trip, place, label, dim) {
     group.style.opacity = ".5";
   }
 
-  const text = svgEl("text", { class: "pin-label", x: 14, y: -20 });
-  text.textContent = label;
-
   group.append(
     svgEl("line", { class: "pin-stem", x1: 0, y1: -14, x2: 0, y2: 0 }),
     svgEl("circle", { class: "pin-circle", r: 3, fill: COLORS[trip.person] || "#2e9a55" }),
     svgEl("circle", { class: "pin-circle", cy: -24, r: 10, fill: COLORS[trip.person] || "#2e9a55" }),
-    svgEl("path", { d: "M 0 -25 l 7 -4 v 9 l -7 4 z", fill: "white", opacity: ".95" }),
-    text
+    svgEl("path", { d: "M 0 -25 l 7 -4 v 9 l -7 4 z", fill: "white", opacity: ".95" })
   );
+
+  if (label) {
+    const text = svgEl("text", { class: "pin-label", x: 14, y: -20 });
+    text.textContent = label;
+    group.append(text);
+  }
 
   const open = () => {
     if (!state.picking && state.currentId !== trip.id && openTripCallback) {
@@ -92,7 +94,7 @@ export function renderPins() {
 
   visibleTrips().forEach((trip) => {
     if (opened && trip.id === opened.id) return;
-    pins.append(makePin(trip, trip.places[0], trip.title, !!opened));
+    pins.append(makePin(trip, trip.places[0], "", !!opened));
   });
 
   if (opened && opened.places.length > 1) {
@@ -346,4 +348,3 @@ export function setMapStatus(text) {
     status.textContent = text;
   }
 }
-

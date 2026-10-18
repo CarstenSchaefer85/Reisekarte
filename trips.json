@@ -2,115 +2,147 @@
   "version": 1,
   "trips": [
     {
-      "id": "1",
-      "description": "Sommerreise mit Rom, Florenz und Venedig.",
-      "startDate": "2024-06-12",
-      "endDate": "2024-06-23",
-      "title": "Italien",
-      "person": "Gemeinsam",
-      "places": [
-        {
-          "name": "Rom",
-          "country": "Italien",
-          "latitude": 41.9028,
-          "longitude": 12.4964
-        },
-        {
-          "name": "Florenz",
-          "country": "Italien",
-          "latitude": 43.7696,
-          "longitude": 11.2558
-        },
-        {
-          "name": "Venedig",
-          "country": "Italien",
-          "latitude": 45.4408,
-          "longitude": 12.3155
-        }
-      ]
-    },
-    {
       "id": "2",
       "description": "",
-      "startDate": "2023-04-03",
-      "endDate": "2023-04-17",
-      "title": "Japan",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Hawai",
       "person": "Martina",
       "places": [
         {
-          "name": "Kyoto",
-          "country": "Japan",
-          "latitude": 35.0116,
-          "longitude": 135.7681
+          "name": "Honolulu",
+          "country": "USA",
+          "latitude": 21.304547,
+          "longitude": -157.855676
+        },
+        {
+          "name": "San Fransico",
+          "country": "USA",
+          "latitude": 37.7879363,
+          "longitude": -122.4075201
         }
       ]
     },
     {
       "id": "3",
-      "description": "",
-      "startDate": "2022-09-08",
-      "endDate": "2022-09-21",
-      "title": "Kanada",
+      "description": "Konferenz SiamOPT; Roadtrip",
+      "startDate": "2014-05-01",
+      "endDate": "2014-05-01",
+      "title": "USA",
       "person": "Carsten",
       "places": [
         {
-          "name": "Vancouver",
-          "country": "Kanada",
-          "latitude": 52.6177,
-          "longitude": -120.7407
+          "name": "San Diego",
+          "country": "USA",
+          "latitude": 32.7157062,
+          "longitude": -117.1638284
+        },
+        {
+          "name": "Wickenbrg",
+          "country": "USA",
+          "latitude": 33.9680962,
+          "longitude": -112.730135
+        },
+        {
+          "name": "Flagstaff",
+          "country": "USA",
+          "latitude": 35.1987522,
+          "longitude": -111.651822
+        },
+        {
+          "name": "Kingman Beatty",
+          "country": "USA",
+          "latitude": 36.90856,
+          "longitude": -116.75923
+        },
+        {
+          "name": "Las Vegas",
+          "country": "USA",
+          "latitude": 36.1674263,
+          "longitude": -115.1484131
+        },
+        {
+          "name": "Los Angeles",
+          "country": "USA",
+          "latitude": 34.0536923,
+          "longitude": -118.2427676
         }
       ]
     },
     {
       "id": "4",
-      "description": "",
-      "startDate": "2021-08-18",
-      "endDate": "2021-08-29",
-      "title": "Griechenland",
-      "person": "Gemeinsam",
+      "description": "Konferzen ISMP",
+      "startDate": "2015-07-01",
+      "endDate": "2015-07-01",
+      "title": "USA",
+      "person": "Carsten",
       "places": [
         {
-          "name": "Kreta",
-          "country": "Griechenland",
-          "latitude": 35.2401,
-          "longitude": 24.8093
+          "name": "Niagara Falls",
+          "country": "Kanada",
+          "latitude": 43.084841,
+          "longitude": -79.0701786
+        },
+        {
+          "name": "Pittsburgh",
+          "country": "USA",
+          "latitude": 40.4406968,
+          "longitude": -80.0025666
+        },
+        {
+          "name": "Washington",
+          "country": "USA",
+          "latitude": 38.8950982,
+          "longitude": -77.0363849
+        },
+        {
+          "name": "Philadelphia",
+          "country": "USA",
+          "latitude": 39.9527237,
+          "longitude": -75.1635262
+        },
+        {
+          "name": "New York",
+          "country": "USA",
+          "latitude": 40.7127281,
+          "longitude": -74.0060152
         }
       ]
     },
     {
       "id": "5",
       "description": "",
-      "startDate": "2019-05-05",
-      "endDate": "2019-05-12",
-      "title": "Portugal",
+      "startDate": "2011-04-01",
+      "endDate": "2011-04-01",
+      "title": "USA",
       "person": "Carsten",
       "places": [
         {
-          "name": "Lissabon",
-          "country": "Portugal",
-          "latitude": 38.699,
-          "longitude": -8.8353
+          "name": "New York",
+          "country": "USA",
+          "latitude": 40.7127281,
+          "longitude": -74.0060152
         }
       ]
     },
     {
-      "id": "c8258ebe-414b-4029-9123-5c4f023e4914",
-      "description": "xxx",
-      "startDate": "2026-09-01",
-      "endDate": "2026-09-06",
-      "title": "Botswana",
-      "person": "Gemeinsam",
+      "id": "6",
+      "description": "Gesamer Urlaub mit den Schulfreunden, um das Abitur zu feiern.",
+      "startDate": "2004-04-01",
+      "endDate": "2004-04-01",
+      "title": "Tunesien",
+      "person": "Carsten",
       "places": [
         {
-          "name": "Okavangodelta",
-          "country": "Botswana",
-          "latitude": -21.3893,
-          "longitude": 22.8758
+          "name": "Tunis",
+          "country": "Tunesien",
+          "latitude": 36.8065,
+          "longitude": 10.1815
         }
       ]
     },
     {
-      "id": "dcc7d997-ec76-4fa8-99e8-2286264d8f7f",
+      "id": "7",
       "description": "",
       "startDate": "2026-09-13",
       "endDate": "2026-09-26",
@@ -138,7 +170,7 @@
       ]
     },
     {
-      "id": "c62e1373-f3af-4b0b-b194-3bc3fd2030a3",
+      "id": "8",
       "title": "Frankreich",
       "person": "Gemeinsam",
       "startDate": "2026-09-01",
@@ -162,6 +194,1636 @@
           "country": "",
           "latitude": 47.4837,
           "longitude": 7.5885
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "description": "Carsten und Raimund zusammen mit Berge&Meer",
+      "startDate": "2013-11-01",
+      "endDate": "2013-11-01",
+      "title": "Israel",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Tel Aviv",
+          "country": "Israel",
+          "latitude": 32.0852997,
+          "longitude": 34.7818064
+        },
+        {
+          "name": "Nezareth",
+          "country": "Israel",
+          "latitude": 32.7266,
+          "longitude": 35.2109
+        },
+        {
+          "name": "Jerusalem",
+          "country": "Israel",
+          "latitude": 31.7683,
+          "longitude": 35.2137
+        }
+      ]
+    },
+   {
+      "id": "10",
+      "description": "",
+      "startDate": "2024-08-01",
+      "endDate": "2024-08-01",
+      "title": "Botswana",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Johannesburg",
+          "country": "Südafrika",
+          "latitude": -26.205,
+          "longitude": 28.049722
+        },
+        {
+          "name": "Maun",
+          "country": "Botswana",
+          "latitude": -19.9860951,
+          "longitude": 23.4224352
+        },
+        {
+          "name": "Victoria Falls",
+          "country": "Simbabwe",
+          "latitude": -17.922895,
+          "longitude": 25.8476849
+        }
+      ]
+    },
+   {
+      "id": "11",
+      "description": "",
+      "startDate": "2018-11-01",
+      "endDate": "2018-11-01",
+      "title": "Indien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Neu Dehli",
+          "country": "Indien",
+          "latitude": 28.6138954,
+          "longitude": 77.2090057
+        }
+      ]
+    },
+   {
+      "id": "12",
+      "description": "",
+      "startDate": "2014-09-01",
+      "endDate": "2014-09-01",
+      "title": "China",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Peking",
+          "country": "China",
+          "latitude": 39.9042,
+          "longitude": 116.4074
+        },
+        {
+          "name": "Xian",
+          "country": "China",
+          "latitude": 38.1904931,
+          "longitude": 116.1191021
+        },   
+        {
+          "name": "Shanghai",
+          "country": "China",
+          "latitude": 31.2304,
+          "longitude": 121.4737
+        }
+      ]
+    },
+   {
+      "id": "13",
+      "description": "Haitian Inbetriebnahme",
+      "startDate": "2017-06-01",
+      "endDate": "2017-06-01",
+      "title": "China",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Ningbo",
+          "country": "China",
+          "latitude": 29.8719603,
+          "longitude": 121.5499635
+        },
+        {
+          "name": "Hongkong",
+          "country": "China",
+          "latitude": 22.3492361,
+          "longitude": 114.1857778
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "description": "",
+      "startDate": "2015-10-01",
+      "endDate": "2015-10-01",
+      "title": "Singapur",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Singapur",
+          "country": "Singapur",
+          "latitude": 1.2899175,
+          "longitude": 103.8519072
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "description": "",
+      "startDate": "2015-10-01",
+      "endDate": "2016-06-04",
+      "title": "Australien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Adelaide",
+          "country": "Australien",
+          "latitude": -34.9281805,
+          "longitude": 138.5999312
+        },
+        {
+          "name": "Melbourne",
+          "country": "Australien",
+          "latitude": -37.8142454,
+          "longitude": 144.9631732
+        },
+        {
+          "name": "Hobart",
+          "country": "Australien",
+          "latitude": -42.8825088,
+          "longitude": 147.3281233
+        },
+        {
+          "name": "Sydney",
+          "country": "Australien",
+          "latitude": -33.8688205,
+          "longitude": 151.2092955
+        },
+        {
+          "name": "Cairns",
+          "country": "Australien",
+          "latitude": -16.9206657,
+          "longitude": 145.7721854
+        },
+        {
+          "name": "Alice Springs",
+          "country": "Australien",
+          "latitude": -23.6983884,
+          "longitude": 133.8812885
+        },
+        {
+          "name": "Darwin",
+          "country": "Australien",
+          "latitude": -12.46044,
+          "longitude": 130.8410469
+        },
+        {
+          "name": "Broome",
+          "country": "Australien",
+          "latitude": -17.9566909,
+          "longitude": 122.2240181
+        },
+        {
+          "name": "Perth",
+          "country": "Australien",
+          "latitude": -31.9558967,
+          "longitude": 115.8605784
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "description": "",
+      "startDate": "2016-01-01",
+      "endDate": "2016-03-01",
+      "title": "Neuseeland",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Auckland",
+          "country": "Neuseeland",
+          "latitude": -36.852095,
+          "longitude": 174.7631803
+        },
+        {
+          "name": "Wellington",
+          "country": "Neuseeland",
+          "latitude": -41.2887953,
+          "longitude": 174.7772114
+        },
+        {
+          "name": "Queenstown",
+          "country": "Neuseeland",
+          "latitude": -45.0321923,
+          "longitude": 168.661
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Kuba",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Havanna",
+          "country": "Kuba",
+          "latitude": 23.113304,
+          "longitude": -82.366596
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Azoren",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Angra do Heroísmo",
+          "country": "Azoren",
+          "latitude": 38.6593167,
+          "longitude": -27.2195578
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Australien",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Sydney",
+          "country": "Australien",
+          "latitude": -33.8688205,
+          "longitude": 151.2092955
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "description": "",
+      "startDate": "2017-10-01",
+      "endDate": "2017-10-01",
+      "title": "Irland",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Dublin",
+          "country": "Irland",
+          "latitude": 53.3493795,
+          "longitude": -6.2605593
+        },
+        {
+          "name": "Belfast",
+          "country": "Nordirland",
+          "latitude": 54.596391,
+          "longitude": -5.9301829
+        },
+        {
+          "name": "Derry",
+          "country": "Nordirland",
+          "latitude": 54.9978678,
+          "longitude": -7.3213056
+        },
+        {
+          "name": "Sligo",
+          "country": "Irland",
+          "latitude": 54.2720696,
+          "longitude": -8.4751357
+        },        
+        {
+          "name": "Galway",
+          "country": "Irland",
+          "latitude": 53.2744122,
+          "longitude": -9.0490601
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "description": "",
+      "startDate": "2023-05-01",
+      "endDate": "2023-05-01",
+      "title": "Schottland",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Edinburgh",
+          "country": "Schottland",
+          "latitude": 55.9533456,
+          "longitude": -3.1883749
+        },
+        {
+          "name": "Inverness",
+          "country": "Schottland",
+          "latitude": 57.4790124,
+          "longitude": -4.225739
+        },
+        {
+          "name": "Portree",
+          "country": "Schottland",
+          "latitude": 57.4130532,
+          "longitude": -6.194446
+        },
+        {
+          "name": "Glasgow",
+          "country": "Schottland",
+          "latitude": 55.861155,
+          "longitude": -4.2501687
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "description": "Rolls Royce Award Ceremony",
+      "startDate": "2019-06-01",
+      "endDate": "2019-06-01",
+      "title": "England",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "London",
+          "country": "England",
+          "latitude": 51.5074456,
+          "longitude": -0.1277653
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "description": "EM: Deutschland-Ukraine 2:0; Deutschland-Polen 0:0",
+      "startDate": "2016-06-01",
+      "endDate": "2016-06-01",
+      "title": "Frankreich",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Lille",
+          "country": "Frankreich",
+          "latitude": 50.6365654,
+          "longitude": 3.0635282
+        },
+        {
+          "name": "Paris",
+          "country": "Frankreich",
+          "latitude": 48.8534951,
+          "longitude": 2.3483915
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "description": "Konferenz ICCOPT",
+      "startDate": "2013-08-01",
+      "endDate": "2013-08-01",
+      "title": "Portugal",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Lissabon",
+          "country": "Portugal",
+          "latitude": 38.7077507,
+          "longitude": -9.1365919
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "description": "Gleitschirmreise Algodonales",
+      "startDate": "2023-11-01",
+      "endDate": "2023-11-01",
+      "title": "Spanien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Algodonales",
+          "country": "Spanien",
+          "latitude": 36.879693,
+          "longitude": -5.4047755
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "description": "Mit Carmen",
+      "startDate": "2003-01-01",
+      "endDate": "2003-01-01",
+      "title": "Spanien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Lloret de Mar",
+          "country": "Spanien",
+          "latitude": 41.6973503,
+          "longitude": 2.8392392
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "description": "",
+      "startDate": "2022-06-01",
+      "endDate": "2022-06-01",
+      "title": "Spanien",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Barcelona",
+          "country": "Spanien",
+          "latitude": 41.3825802,
+          "longitude": 2.177073
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "description": "Camping zwischen Marseille und Toulon",
+      "startDate": "2006-01-01",
+      "endDate": "2006-01-01",
+      "title": "Frankreich",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Marseille",
+          "country": "Frankreich",
+          "latitude": 43.2963986,
+          "longitude": 5.3777888
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "description": "",
+      "startDate": "1990-05-01",
+      "endDate": "1990-05-01",
+      "title": "Frankreich",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Korsika",
+          "country": "Frankreich",
+          "latitude": 42.188098,
+          "longitude": 9.0683139
+        },
+        {
+          "name": "Florenz",
+          "country": "Frankreich",
+          "latitude": 43.7697955,
+          "longitude": 11.2556404
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "description": "Skiurlaub mit Carmen",
+      "startDate": "2005-01-01",
+      "endDate": "2005-01-01",
+      "title": "Schweiz",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "4 Vallées",
+          "country": "Schweiz",
+          "latitude": 46.1867083,
+          "longitude": 7.3051008
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "description": "",
+      "startDate": "1987-09-01",
+      "endDate": "1987-09-01",
+      "title": "Belgien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "De Panne",
+          "country": "Belgien",
+          "latitude": 51.0988314,
+          "longitude": 2.5924087
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "description": "",
+      "startDate": "2002-04-01",
+      "endDate": "2002-04-01",
+      "title": "Niederlande",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Vlissingen",
+          "country": "Niederlande",
+          "latitude": 51.4480929,
+          "longitude": 3.5697992
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "description": "",
+      "startDate": "1995-04-01",
+      "endDate": "1995-04-01",
+      "title": "Belgien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Brügge",
+          "country": "Belgien",
+          "latitude": 51.2085526,
+          "longitude": 3.226772
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "description": "Segeltour mit der Rugia",
+      "startDate": "2010-07-01",
+      "endDate": "2010-07-01",
+      "title": "Niederlande",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Roermond",
+          "country": "Niederlande",
+          "latitude": 51.1933903,
+          "longitude": 5.9882649
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "description": "Urlaub mit Schulfreunden",
+      "startDate": "2005-01-01",
+      "endDate": "2005-01-01",
+      "title": "Niederlande",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Zandvoort",
+          "country": "Niederlande",
+          "latitude": 52.3719838,
+          "longitude": 4.5302209
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "description": "",
+      "startDate": "1993-04-01",
+      "endDate": "1993-04-01",
+      "title": "Niederlande",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Schoorl",
+          "country": "Niederlande",
+          "latitude": 52.7009081,
+          "longitude": 4.693947
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "description": "",
+      "startDate": "1990-09-01",
+      "endDate": "1990-09-01",
+      "title": "Niederlande",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Callantsoog",
+          "country": "Niederlande",
+          "latitude": 52.836343,
+          "longitude": 4.697128
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "description": "",
+      "startDate": "1989-01-01",
+      "endDate": "1989-01-01",
+      "title": "Niederlande",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Emmen",
+          "country": "Niederlande",
+          "latitude": 52.7528662,
+          "longitude": 6.9525135
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "description": "Camping im Elsass, weil Sound of the Forrest wegen Branfgefahr ausgefallen war.",
+      "startDate": "2018-08-01",
+      "endDate": "2018-08-01",
+      "title": "Frankreich",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Elsass",
+          "country": "Frankreich",
+          "latitude": 48.4227385,
+          "longitude": 7.6632641
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "description": "Kanutour bei Straßburg",
+      "startDate": "2010-01-01",
+      "endDate": "2010-01-01",
+      "title": "Frankreich",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Straßburg",
+          "country": "Frankreich",
+          "latitude": 48.584614,
+          "longitude": 7.7507127
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "description": "",
+      "startDate": "2016-09-01",
+      "endDate": "2016-09-01",
+      "title": "Tschechien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Prag",
+          "country": "Tschechien",
+          "latitude": 50.0874654,
+          "longitude": 14.4212535
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "description": "",
+      "startDate": "1991-11-01",
+      "endDate": "1991-11-01",
+      "title": "Italien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Palermo",
+          "country": "Italien",
+          "latitude": 38.1112268,
+          "longitude": 13.3524434
+        },
+        {
+          "name": "Neapel",
+          "country": "Italien",
+          "latitude": 40.8358846,
+          "longitude": 14.2487679
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "description": "",
+      "startDate": "1997-07-01",
+      "endDate": "1997-07-01",
+      "title": "Italien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Figline",
+          "country": "Italien",
+          "latitude": 43.9228771,
+          "longitude": 11.0911339
+        },
+        {
+          "name": "Rom",
+          "country": "Italien",
+          "latitude": 41.9027835,
+          "longitude": 12.4963655
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "description": "Jugendausflug mit Carmen",
+      "startDate": "2001-01-01",
+      "endDate": "2001-01-01",
+      "title": "Italien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Viareggio",
+          "country": "Italien",
+          "latitude": 43.8672392,
+          "longitude": 10.2506055
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "description": "",
+      "startDate": "2022-08-01",
+      "endDate": "2022-09-01",
+      "title": "Slowenien",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Salzburg",
+          "country": "Österreich",
+          "latitude": 47.7981346,
+          "longitude": 13.0464806
+        },
+        {
+          "name": "Bled",
+          "country": "Slowenien",
+          "latitude": 46.3684202,
+          "longitude": 14.1100595
+        },
+        {
+          "name": "Stara Fuzina",
+          "country": "Slowenien",
+          "latitude": 46.2879339,
+          "longitude": 13.8936598
+        },               
+        {
+          "name": "Ljubljana",
+          "country": "Slowenien",
+          "latitude": 46.0500268,
+          "longitude": 14.5069289
+        },
+        {
+          "name": "Koper",
+          "country": "Slowenien",
+          "latitude": 45.5479864,
+          "longitude": 13.7304781
+        },
+        {
+          "name": "Bovec",
+          "country": "Slowenien",
+          "latitude": 46.3563397,
+          "longitude": 13.6144183
+        },
+        {
+          "name": "Verona",
+          "country": "Italien",
+          "latitude": 45.4424977,
+          "longitude": 10.9857377
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "description": "Comer See mit Tjark und Helana",
+      "startDate": "2025-06-01",
+      "endDate": "2025-06-01",
+      "title": "Italien",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Colico",
+          "country": "Italien",
+          "latitude": 46.1363111,
+          "longitude": 9.3738195
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "description": "Gardasee",
+      "startDate": "2025-10-01",
+      "endDate": "2025-10-01",
+      "title": "Italien",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Trient",
+          "country": "Italien",
+          "latitude": 46.0664228,
+          "longitude": 11.1257601
+        },
+        {
+          "name": "Peschiera del Garda",
+          "country": "Italien",
+          "latitude": 45.4391576,
+          "longitude": 10.6803955
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "description": "Südtirol",
+      "startDate": "2025-09-01",
+      "endDate": "2025-09-01",
+      "title": "Italien",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Meran",
+          "country": "Italien",
+          "latitude": 46.667,
+          "longitude": 11.166
+        },
+        {
+          "name": "Bozen",
+          "country": "Italien",
+          "latitude": 46.498295,
+          "longitude": 11.354758
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "description": "",
+      "startDate": "1987-05-01",
+      "endDate": "1987-05-01",
+      "title": "Kroatien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Insel Brac",
+          "country": "Kroatien",
+          "latitude": 43.3239449,
+          "longitude": 16.6548451
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "description": "Konferenz OMS",
+      "startDate": "2012-03-01",
+      "endDate": "2012-03-01",
+      "title": "Griechenland",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Kolymvari",
+          "country": "Griechenland",
+          "latitude": 35.5427078,
+          "longitude": 23.7808107
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "description": "",
+      "startDate": "2023-09-01",
+      "endDate": "2023-09-01",
+      "title": "Nordmazedonien",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Skopie",
+          "country": "Nordmazedonien",
+          "latitude": 41.9962054,
+          "longitude": 21.4318881
+        },
+        {
+          "name": "Mavrovo NP",
+          "country": "Nordmazedonien",
+          "latitude": 41.681875,
+          "longitude": 20.681114
+        },
+        {
+          "name": "Ohrid",
+          "country": "Nordmazedonien",
+          "latitude": 41.1170203,
+          "longitude": 20.8017715
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "description": "Sicherheitstraining Gardasee",
+      "startDate": "2023-08-01",
+      "endDate": "2023-08-01",
+      "title": "Italien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Malcesine",
+          "country": "Italien",
+          "latitude": 45.764208,
+          "longitude": 10.809763
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "description": "",
+      "startDate": "1988-10-01",
+      "endDate": "1988-10-01",
+      "title": "Italien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Sirmione",
+          "country": "Italien",
+          "latitude": 45.492869,
+          "longitude": 10.6077258
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "description": "1994, 1998, 2002",
+      "startDate": "1994-01-01",
+      "endDate": "1994-01-01",
+      "title": "Kroatien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Ulica-Camping",
+          "country": "Italien",
+          "latitude": 45.2271961,
+          "longitude": 13.5957333
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "description": "",
+      "startDate": "2024-09-01",
+      "endDate": "2024-09-01",
+      "title": "Italien",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Südtirol",
+          "country": "Italien",
+          "latitude": 46.498295,
+          "longitude": 11.354758
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "description": "Gleitschirmkurs",
+      "startDate": "2017-04-01",
+      "endDate": "2017-04-01",
+      "title": "Italien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Nauders",
+          "country": "Italien",
+          "latitude": 46.7876512,
+          "longitude": 11.6911136
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "description": "Workshop Woche Uni Darmstadt (2011, 2012, 2013, 2014)",
+      "startDate": "2011-01-01",
+      "endDate": "2011-01-01",
+      "title": "Österreich",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Hirschegg",
+          "country": "Österreich",
+          "latitude": 47.342668,
+          "longitude": 10.167689
+        }
+      ]
+    },
+    {
+      "id": "58",
+      "description": "Wanderung Lechtal mit Tjarl & Helena",
+      "startDate": "2022-07-01",
+      "endDate": "2022-07-01",
+      "title": "Österreich",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Lechtal",
+          "country": "Österreich",
+          "latitude": 47.2631575,
+          "longitude": 10.3830396
+        }
+      ]
+    },
+    {
+      "id": "59",
+      "description": "",
+      "startDate": "2024-08-01",
+      "endDate": "2024-08-01",
+      "title": "Leichtenstein",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Vaduz",
+          "country": "Leichtenstein",
+          "latitude": 47.1392862,
+          "longitude": 9.5227962
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "description": "",
+      "startDate": "2022-10-01",
+      "endDate": "2022-10-01",
+      "title": "Österreich",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Innsbruck",
+          "country": "Österreich",
+          "latitude": 47.2654296,
+          "longitude": 11.3927685
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "description": "Workshop B&R",
+      "startDate": "2019-09-01",
+      "endDate": "2019-09-01",
+      "title": "Österreich",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Eggelsberg",
+          "country": "Österreich",
+          "latitude": 48.0765942,
+          "longitude": 12.9910444
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "description": "",
+      "startDate": "1999-01-01",
+      "endDate": "1999-01-01",
+      "title": "Österreich",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Keutschacher See",
+          "country": "Österreich",
+          "latitude": 46.5853733,
+          "longitude": 14.1606968
+        }
+      ]
+    },
+    {
+      "id": "63",
+      "description": "",
+      "startDate": "1989-06-01",
+      "endDate": "1989-06-01",
+      "title": "Italien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Antholz",
+          "country": "Italien",
+          "latitude": 46.8457247,
+          "longitude": 12.0980183
+        }
+      ]
+    },
+    {
+      "id": "64",
+      "description": "",
+      "startDate": "2022-08-01",
+      "endDate": "2022-08-01",
+      "title": "Österreich",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Salzburg",
+          "country": "Österreich",
+          "latitude": 47.7981346,
+          "longitude": 13.0464806
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "description": "",
+      "startDate": "2022-06-01",
+      "endDate": "2022-06-01",
+      "title": "Österreich",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Linz",
+          "country": "Österreich",
+          "latitude": 48.3059078,
+          "longitude": 14.286198
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "description": "",
+      "startDate": "2021-09-01",
+      "endDate": "2021-09-01",
+      "title": "Slowakei",
+      "person": "Gemeinsam",
+      "places": [
+        {
+          "name": "Bratislava",
+          "country": "Slowakei",
+          "latitude": 48.1435026,
+          "longitude": 17.1082867
+        },
+        {
+          "name": "Kosice",
+          "country": "Slowakei",
+          "latitude": 50.1797445,
+          "longitude": 15.5349958
+        },
+        {
+          "name": "Wien",
+          "country": "Österreich",
+          "latitude": 48.2083537,
+          "longitude": 16.3725042
+        }
+      ]
+    },
+    {
+      "id": "67",
+      "description": "Konverenz VOCAL",
+      "startDate": "2012-12-01",
+      "endDate": "2012-12-01",
+      "title": "Ungarn",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Veszprem",
+          "country": "Ungarn",
+          "latitude": 47.0933824,
+          "longitude": 17.9080406
+        }
+      ]
+    },
+    {
+      "id": "68",
+      "description": "",
+      "startDate": "1992-07-01",
+      "endDate": "1992-07-01",
+      "title": "Ungarn",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Plattensee",
+          "country": "Ungarn",
+          "latitude": 46.8839313,
+          "longitude": 17.8476796
+        }
+      ]
+    },
+    {
+      "id": "69",
+      "description": "Konferenz GAMM",
+      "startDate": "2013-03-01",
+      "endDate": "2013-03-01",
+      "title": "Serbien",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Novi Sad",
+          "country": "Serbien",
+          "latitude": 45.2551338,
+          "longitude": 19.8451756
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "description": "",
+      "startDate": "2012-07-01",
+      "endDate": "2012-07-01",
+      "title": "Russland",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Moskau",
+          "country": "Russland",
+          "latitude": 55.625578,
+          "longitude": 37.6063916
+        },   
+        {
+          "name": "Sankt Petersburg",
+          "country": "Russland",
+          "latitude": 59.9606739,
+          "longitude": 30.1586551
+        }
+      ]
+    },
+    {
+      "id": "71",
+      "description": "Ferienanlage mit Tjark & Helena",
+      "startDate": "2017-12-01",
+      "endDate": "2017-12-01",
+      "title": "Finnland",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Hapimag",
+          "country": "Finnland",
+          "latitude": 61.763017,
+          "longitude": 29.504315
+        }
+      ]
+    },
+    {
+      "id": "72",
+      "description": "Besuch von Paul Post mit Niko Gehbauer",
+      "startDate": "2008-04-01",
+      "endDate": "2008-04-01",
+      "title": "Finnland",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Lappenranta",
+          "country": "Finnland",
+          "latitude": 61.0477675,
+          "longitude": 28.1714094
+        },
+        {
+          "name": "Helsinki",
+          "country": "Finnland",
+          "latitude": 60.1666204,
+          "longitude": 24.9435408
+        },
+        {
+          "name": "Tallinn",
+          "country": "Estland",
+          "latitude": 59.437242,
+          "longitude": 24.7572693
+        }
+      ]
+    },
+    {
+      "id": "73",
+      "description": "Mit Papa",
+      "startDate": "2019-10-01",
+      "endDate": "2019-10-01",
+      "title": "Schweden",
+      "person": "Carsten",
+      "places": [
+        {
+          "name": "Stockholm",
+          "country": "Schweden",
+          "latitude": 59.3251172,
+          "longitude": 18.0710935
+        },
+        {
+          "name": "Tiveden NP",
+          "country": "Schweden",
+          "latitude": 58.715764,
+          "longitude": 14.616497
+        },
+        {
+          "name": "Göteborg",
+          "country": "Schweden",
+          "latitude": 57.7072326,
+          "longitude": 11.9670171
+        },
+        {
+          "name": "Växjö",
+          "country": "Schweden",
+          "latitude": 56.8787183,
+          "longitude": 14.8094385
+        },
+        {
+          "name": "Borgholm",
+          "country": "Schweden",
+          "latitude": 56.8794759,
+          "longitude": 16.6559707
+        },
+        {
+          "name": "Norrköping",
+          "country": "Schweden",
+          "latitude": 58.592001,
+          "longitude": 16.184637
+        }
+      ]
+    },
+    {
+      "id": "74",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Portugal",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Lissabon",
+          "country": "Portugal",
+          "latitude": 38.7077507,
+          "longitude": -9.1365919
+        },
+        {
+          "name": "Porto",
+          "country": "Portugal",
+          "latitude": 41.1502195,
+          "longitude": -8.6103497
+        }
+      ]
+    },     
+    {
+      "id": "75",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Spanien",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Madrid",
+          "country": "Spanien",
+          "latitude": 40.416782,
+          "longitude": -3.703507
+        }
+      ]
+    }, 
+    {
+      "id": "76",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Spanien",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Sevilla",
+          "country": "Spanien",
+          "latitude": 37.3886303,
+          "longitude": -5.9953403
+        },
+      {
+          "name": "Cordoba",
+          "country": "Spanien",
+          "latitude": 37.8845813,
+          "longitude": -4.7760138
+        },
+      {
+          "name": "Granada",
+          "country": "Spanien",
+          "latitude": 37.1734995,
+          "longitude": -3.5995337
+        },
+      {
+          "name": "Malaga",
+          "country": "Spanien",
+          "latitude": 36.7647913,
+          "longitude": -4.4422005
+        }
+      ]
+    }, 
+    {
+      "id": "77",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Portugal",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Lissabon",
+          "country": "Portugal",
+          "latitude": 61.763017,
+          "longitude": 29.504315
+        }
+      ]
+    }, 
+    {
+      "id": "78",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Italien",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Rom",
+          "country": "Italien",
+          "latitude": 41.8153911,
+          "longitude": 12.2264848
+        }
+      ]
+    }, 
+    {
+      "id": "79",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Italien",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Mailand",
+          "country": "Italien",
+          "latitude": 45.4641943,
+          "longitude": 9.1896346
+        }
+      ]
+    }, 
+    {
+      "id": "80",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Kroatien",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Split",
+          "country": "Kroatien",
+          "latitude": 43.5116383,
+          "longitude": 16.4399659
+        }
+      ]
+    }, 
+    {
+      "id": "81",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Österreich",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Wien",
+          "country": "Österreich",
+          "latitude": 48.2083537,
+          "longitude": 16.3725042
+        }
+      ]
+    }, 
+    {
+      "id": "82",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Deutschland",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "München",
+          "country": "Deutschland",
+          "latitude": 48.1371079,
+          "longitude": 11.5753822
+        }
+      ]
+    }, 
+    {
+      "id": "83",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Deutschland",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Stuttgart",
+          "country": "Deutschland",
+          "latitude": 48.7784485,
+          "longitude": 9.1800132
+        }
+      ]
+    }, 
+    {
+      "id": "84",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Deutschland",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Berlin",
+          "country": "Deutschland",
+          "latitude": 52.5173885,
+          "longitude": 13.3951309
+        }
+      ]
+    }, 
+    {
+      "id": "85",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Deutschland",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Hamburg",
+          "country": "Deutschland",
+          "latitude": 53.5501721,
+          "longitude": 10.0013165
+        }
+      ]
+    }, 
+    {
+      "id": "86",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "England",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "London",
+          "country": "England",
+          "latitude": 51.5074456,
+          "longitude": -0.1277653
+        }
+      ]
+    }, 
+    {
+      "id": "87",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Irland",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Dublin",
+          "country": "Irland",
+          "latitude": 53.3493795,
+          "longitude": -6.2605593
+        }
+      ]
+    },    
+    {
+      "id": "88",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Norwegen",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Oslo",
+          "country": "Norwegen",
+          "latitude": 59.9133301,
+          "longitude": 10.7389701
+        },
+        {
+          "name": "Kristiansand",
+          "country": "Norwegen",
+          "latitude": 58.0856276,
+          "longitude": 7.931858
+        }
+      ]
+    }, 
+    {
+      "id": "89",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Schweden",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Stockholm",
+          "country": "Schweden",
+          "latitude": 59.3251172,
+          "longitude": 18.0710935
+        }
+      ]
+    }, 
+    {
+      "id": "90",
+      "description": "",
+      "startDate": "2000-01-01",
+      "endDate": "2000-01-01",
+      "title": "Dänemark",
+      "person": "Martina",
+      "places": [
+        {
+          "name": "Kopenhagen",
+          "country": "Dänemark",
+          "latitude": 55.6867243,
+          "longitude": 12.5700724
         }
       ]
     }
