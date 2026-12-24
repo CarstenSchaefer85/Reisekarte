@@ -169,7 +169,7 @@ export async function loadCountries() {
       path.setAttribute("d", geometryPath(feature.geometry));
       path.addEventListener("click", (event) => {
         event.stopPropagation();
-        setMapStatus(feature.properties?.name || "Land");
+        setMapStatus((feature.properties && feature.properties.name) || "Land");
       });
       layer.append(path);
 

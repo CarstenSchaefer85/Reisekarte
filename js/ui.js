@@ -217,7 +217,7 @@ function renderImageEditor() {
     remove.addEventListener("click", () => {
       if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
       imageItems = imageItems.filter((candidate) => candidate !== item);
-      if (coverKey === item.key) coverKey = imageItems[0]?.key || null;
+      if (coverKey === item.key) coverKey = (imageItems[0] && imageItems[0].key) || null;
       renderImageEditor();
     });
 
@@ -245,8 +245,8 @@ function addPlaceEditor(place = {}) {
   row.append(
     field("Ort", inputElement("p-name", { placeholder: "z. B. Rom", value: place.name || "" })),
     field("Land (optional)", inputElement("p-country", { placeholder: "z. B. Italien", value: place.country || "" })),
-    field("Breitengrad", inputElement("p-lat", { type: "number", step: "any", min: -90, max: 90, placeholder: "41.9028", value: place.latitude ?? "" })),
-    field("Längengrad", inputElement("p-lon", { type: "number", step: "any", min: -180, max: 180, placeholder: "12.4964", value: place.longitude ?? "" }))
+    field("Breitengrad", inputElement("p-lat", { type: "number", step: "any", min: -90, max: 90, placeholder: "41.9028", value: place.latitude != null ? place.latitude : "" })),
+    field("Längengrad", inputElement("p-lon", { type: "number", step: "any", min: -180, max: 180, placeholder: "12.4964", value: place.longitude != null ? place.longitude : "" }))
   );
 
   const actions = document.createElement("div");
@@ -333,7 +333,7 @@ function openForm(trip = null) {
       .map((path) => ({ key: path, path }));
     coverKey = imageItems.some((item) => item.key === trip.coverImage)
       ? trip.coverImage
-      : imageItems[0]?.key || null;
+      : (imageItems[0] && imageItems[0].key) || null;
     renderImageEditor();
   } else {
     addPlaceEditor();
