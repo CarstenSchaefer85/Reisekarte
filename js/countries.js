@@ -153,24 +153,11 @@ export function updateCountryHighlight() {
 
 export async function loadCountries() {
   try {
-    const urls = [
-      "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json",
-      "https://unpkg.com/world-atlas@2/countries-50m.json"
-    ];
+    const response = await fetch("vendor/countries-50m.json");
+    if (!response.ok) throw new Error("map");
 
-    let topo;
-    for (const url of urls) {
-      try {
-        const response = await fetch(url);
-        if (!response.ok) continue;
-        topo = await response.json();
-        break;
-      } catch {
-        // Try the next CDN.
-      }
-    }
-
-    if (!topo || !window.topojson) throw new Error("map");
+    const topo = await response.json();
+    if (!window.topojson) throw new Error("map");
 
     const geo = window.topojson.feature(topo, topo.objects.countries);
     const layer = $("countryBoundaries");
