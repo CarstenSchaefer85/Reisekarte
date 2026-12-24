@@ -73,6 +73,7 @@
           <div class="eyebrow" id="dPerson"></div>
           <h2 id="dTitle"></h2>
           <div class="date" id="dDate"></div>
+          <div class="trip-gallery" id="dGallery" hidden></div>
           <p id="dText"></p>
           <div class="place-list" id="dPlaces"></div>
           <div class="detail-actions">
@@ -128,6 +129,15 @@
           <div class="field">
             <label for="tripDescription">Beschreibung</label>
             <textarea id="tripDescription" placeholder="Was soll zu dieser Reise festgehalten werden?"></textarea>
+          </div>
+
+          <div class="field">
+            <label>Bilder</label>
+            <p class="image-help">Wähle zuerst den Ordner „images“ im Reisekarte-Projekt. Die erste Auswahl wird als Titelbild verwendet. Weitere Fotos kannst du ebenfalls als Titelbild markieren.</p>
+            <button type="button" class="btn" id="imageDirectoryBtn">Bildordner verbinden</button>
+            <div class="image-directory-status" id="imageDirectoryStatus" aria-live="polite"></div>
+            <input id="tripImagesInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple>
+            <div class="image-editor" id="tripImagesEditor"></div>
           </div>
 
           <div class="error" id="formError" role="alert"></div>

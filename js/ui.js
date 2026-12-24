@@ -1,9 +1,18 @@
 import { state, COLORS, matchesFilter } from "./state.js";
 import { renderPins, goHome, flyTo, startPicking } from "./map.js";
 import { updateCountryHighlight, boxForTrip } from "./countries.js";
-import { saveTrips, canEdit } from "./storage.js";
+import { saveTrips, canEdit, hasImageDirectory, connectImageDirectory, saveTripImages } from "./storage.js";
 
 const $ = (id) => document.getElementById(id);
+let imageItems = [];
+let coverKey = null;
+
+const isImagePath = (path) => typeof path === "string" &&
+  /^images\/[A-Za-z0-9_-]+\.(jpg|png|webp|gif|avif)$/i.test(path);
+const imageUrl = (path) => path.split("/").map(encodeURIComponent).join("/");
+const newImageKey = () => crypto.randomUUID
+  ? crypto.randomUUID()
+  : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
 function formatDate(value) {
   return value ? new Intl.DateTimeFormat("de-DE", {
@@ -87,6 +96,8 @@ export function openTrip(trip) {
   $("dDate").textContent = formatRange(trip);
   $("dText").textContent = trip.description || "";
 
+  renderTripGallery(trip);
+
   const placesContainer = $("dPlaces");
   placesContainer.replaceChildren();
   trip.places.forEach((place) => {
@@ -110,6 +121,48 @@ export function openTrip(trip) {
   flyTo(boxForTrip(trip));
 }
 
+function renderTripGallery(trip) {
+  const gallery = $("dGallery");
+  gallery.replaceChildren();
+  const images = Array.isArray(trip.images) ? trip.images.filter(isImagePath) : [];
+  if (!images.length) {
+    gallery.hidden = true;
+    return;
+  }
+
+  gallery.hidden = false;
+  const cover = images.includes(trip.coverImage) ? trip.coverImage : images[0];
+  const main = document.createElement("img");
+  main.className = "trip-cover";
+  main.src = imageUrl(cover);
+  main.alt = `${trip.title} – Titelbild`;
+
+  const thumbnails = document.createElement("div");
+  thumbnails.className = "trip-thumbnails";
+  images.forEach((name) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "trip-thumbnail";
+    button.classList.toggle("active", name === cover);
+    button.setAttribute("aria-label", name === cover ? "Titelbild" : "Foto anzeigen");
+
+    const image = document.createElement("img");
+    image.src = imageUrl(name);
+    image.alt = "";
+    button.append(image);
+    button.addEventListener("click", () => {
+      main.src = imageUrl(name);
+      main.alt = `${trip.title} – Foto`;
+      thumbnails.querySelectorAll(".trip-thumbnail").forEach((thumbnail) => {
+        thumbnail.classList.toggle("active", thumbnail === button);
+      });
+    });
+    thumbnails.append(button);
+  });
+
+  gallery.append(main, thumbnails);
+}
+
 function field(labelText, inputElement) {
   const wrapper = document.createElement("div");
   wrapper.className = "field";
@@ -124,6 +177,64 @@ function inputElement(className, attributes = {}) {
   input.className = className;
   Object.assign(input, attributes);
   return input;
+}
+
+function updateImageDirectoryStatus() {
+  const connected = hasImageDirectory();
+  $("imageDirectoryStatus").textContent = connected
+    ? "Bildordner „images“ ist verbunden."
+    : "Bildordner noch nicht verbunden.";
+  $("imageDirectoryBtn").textContent = connected ? "Bildordner wechseln" : "Bildordner verbinden";
+  $("tripImagesInput").disabled = !connected;
+}
+
+function renderImageEditor() {
+  const editor = $("tripImagesEditor");
+  editor.replaceChildren();
+  imageItems.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "image-editor-card";
+
+    const image = document.createElement("img");
+    image.src = item.previewUrl || imageUrl(item.path);
+    image.alt = item.file ? item.file.name : item.path;
+
+    const actions = document.createElement("div");
+    actions.className = "image-editor-actions";
+
+    const cover = document.createElement("button");
+    cover.type = "button";
+    cover.textContent = item.key === coverKey ? "Titelbild" : "Als Titelbild";
+    cover.classList.toggle("selected", item.key === coverKey);
+    cover.addEventListener("click", () => {
+      coverKey = item.key;
+      renderImageEditor();
+    });
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Entfernen";
+    remove.addEventListener("click", () => {
+      if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+      imageItems = imageItems.filter((candidate) => candidate !== item);
+      if (coverKey === item.key) coverKey = imageItems[0]?.key || null;
+      renderImageEditor();
+    });
+
+    actions.append(cover, remove);
+    card.append(image, actions);
+    editor.append(card);
+  });
+}
+
+function clearImageEditor() {
+  imageItems.forEach((item) => {
+    if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+  });
+  imageItems = [];
+  coverKey = null;
+  renderImageEditor();
+  $("tripImagesInput").value = "";
 }
 
 function addPlaceEditor(place = {}) {
@@ -204,6 +315,8 @@ function openForm(trip = null) {
   form.reset();
   editor.replaceChildren();
   error.classList.remove("show");
+  clearImageEditor();
+  updateImageDirectoryStatus();
 
   $("formEyebrow").textContent = trip ? "Reise bearbeiten" : "Neue Reise";
   $("formTitle").textContent = trip ? trip.title : "Reise hinzufügen";
@@ -215,6 +328,13 @@ function openForm(trip = null) {
     $("tripEnd").value = trip.endDate;
     $("tripDescription").value = trip.description || "";
     trip.places.forEach(addPlaceEditor);
+    imageItems = (Array.isArray(trip.images) ? trip.images : [])
+      .filter(isImagePath)
+      .map((path) => ({ key: path, path }));
+    coverKey = imageItems.some((item) => item.key === trip.coverImage)
+      ? trip.coverImage
+      : imageItems[0]?.key || null;
+    renderImageEditor();
   } else {
     addPlaceEditor();
   }
@@ -253,8 +373,43 @@ export function initUi() {
   $("addPlace").onclick = () => addPlaceEditor();
   $("closeDialog").onclick = () => $("tripDialog").close();
   $("cancelDialog").onclick = () => $("tripDialog").close();
+  $("tripDialog").addEventListener("close", clearImageEditor);
 
-  $("tripForm").addEventListener("submit", (event) => {
+  $("imageDirectoryBtn").onclick = async () => {
+    try {
+      await connectImageDirectory();
+      updateImageDirectoryStatus();
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        $("imageDirectoryStatus").textContent = error.message;
+      }
+    }
+  };
+
+  $("tripImagesInput").addEventListener("change", (event) => {
+    const input = event.currentTarget;
+    const files = Array.from(input.files || []);
+    files.forEach((file) => {
+      if (!file.type.startsWith("image/") || !file.size || file.size > 20 * 1024 * 1024) {
+        showError(`„${file.name}“ ist kein unterstütztes Bild oder größer als 20 MB.`);
+        return;
+      }
+      if (!["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"].includes(file.type)) {
+        showError(`Das Bildformat von „${file.name}“ wird nicht unterstützt.`);
+        return;
+      }
+      imageItems.push({
+        key: newImageKey(),
+        file,
+        previewUrl: URL.createObjectURL(file)
+      });
+      if (!coverKey) coverKey = imageItems[imageItems.length - 1].key;
+    });
+    input.value = "";
+    renderImageEditor();
+  });
+
+  $("tripForm").addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const title = $("tripTitle").value.trim();
@@ -286,12 +441,29 @@ export function initUi() {
       });
     }
 
+    const pendingImages = imageItems.filter((item) => item.file);
+    let savedImageNames;
+    const saveButton = $("tripForm").querySelector('button[type="submit"]');
+    saveButton.disabled = true;
+    try {
+      savedImageNames = await saveTripImages(pendingImages.map((item) => item.file));
+    } catch (error) {
+      return showError(error.message || "Die Bilder konnten nicht gespeichert werden.");
+    } finally {
+      saveButton.disabled = false;
+    }
+
+    let savedImageIndex = 0;
+    const images = imageItems.map((item) => item.path || savedImageNames[savedImageIndex++]);
+    const coverImage = images[imageItems.findIndex((item) => item.key === coverKey)] || images[0] || "";
     const data = {
       title,
       person: $("tripPerson").value,
       startDate,
       endDate,
       description: $("tripDescription").value.trim(),
+      images,
+      coverImage,
       places
     };
 

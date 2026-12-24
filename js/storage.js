@@ -1,5 +1,10 @@
 import { state, FILE_NAME, HAS_FS, PICKER_TYPES, COLORS } from "./state.js";
 
+let imageDirectory = null;
+const newImageId = () => crypto.randomUUID
+  ? crypto.randomUUID()
+  : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
 export function setStatus(text) {
   const el = document.getElementById("mapStatus");
   if (el) {
@@ -49,6 +54,62 @@ async function idbSet(key, value) {
     transaction.oncomplete = resolve;
     transaction.onerror = () => reject(transaction.error);
   });
+}
+
+export function hasImageDirectory() {
+  return !!imageDirectory;
+}
+
+export async function connectImageDirectory() {
+  if (!window.showDirectoryPicker) {
+    throw new Error("Dieser Browser unterstützt keine Auswahl eines Bildordners.");
+  }
+
+  const directory = await window.showDirectoryPicker({ mode: "readwrite" });
+  if (directory.name !== "images") {
+    throw new Error("Bitte wähle den Ordner „images“ im Reisekarte-Projekt aus.");
+  }
+
+  await idbSet("imageDirectory", directory);
+  imageDirectory = directory;
+}
+
+export async function saveTripImages(files) {
+  if (!files.length) return [];
+  if (!imageDirectory) {
+    throw new Error("Bitte zuerst den Ordner „images“ verbinden.");
+  }
+
+  const permission = await imageDirectory.queryPermission({ mode: "readwrite" });
+  if (permission !== "granted" &&
+    await imageDirectory.requestPermission({ mode: "readwrite" }) !== "granted") {
+    throw new Error("Kein Schreibzugriff auf den Ordner „images“.");
+  }
+
+  const extensions = {
+    "image/jpeg": ".jpg",
+    "image/png": ".png",
+    "image/webp": ".webp",
+    "image/gif": ".gif",
+    "image/avif": ".avif"
+  };
+  const names = [];
+
+  for (const file of files) {
+    const extension = extensions[file.type];
+    if (!extension) {
+      throw new Error(`Das Bildformat von „${file.name}“ wird nicht unterstützt.`);
+    }
+
+    const name = `${newImageId()}${extension}`;
+    const handle = await imageDirectory.getFileHandle(name, { create: true });
+    const writer = await handle.createWritable();
+    await writer.write(file);
+    await writer.close();
+    names.push(`images/${name}`);
+  }
+
+  return names;
 }
 
 export async function loadTrips() {
@@ -211,6 +272,12 @@ export function canEdit() {
 }
 
 export async function initializeStorage() {
+  try {
+    imageDirectory = await idbGet("imageDirectory") || null;
+  } catch {
+    imageDirectory = null;
+  }
+
   if (!HAS_FS) {
     state.mode = "none";
     refreshFileBtn();

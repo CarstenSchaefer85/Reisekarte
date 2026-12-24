@@ -252,7 +252,13 @@
           "latitude": -18.0376,
           "longitude": 25.8813
         }
-      ]
+      ],
+      "images": [
+        "images/a9ef3937-a7a3-44f2-9b48-0ef41ebaa369.jpg",
+        "images/06efb4b3-afb7-4e86-9ada-c7a674d8b177.jpg",
+        "images/0f40324f-039c-4812-8457-5fad8eb1ccd5.jpg"
+      ],
+      "coverImage": "images/a9ef3937-a7a3-44f2-9b48-0ef41ebaa369.jpg"
     },
     {
       "id": "11",
