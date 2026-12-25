@@ -1,5 +1,5 @@
 import { state, COLORS, matchesFilter } from "./state.js";
-import { renderPins, goHome, flyTo, startPicking } from "./map.js";
+import { renderPins, goHome, flyTo, startPicking } from "./map.js?v=20261225";
 import { updateCountryHighlight, boxForTrip } from "./countries.js";
 import { saveTrips, canEdit, hasImageDirectory, connectImageDirectory, saveTripImages } from "./storage.js";
 
@@ -80,6 +80,7 @@ export function showList() {
   state.currentId = null;
   $("detailView").classList.remove("show");
   $("listView").style.display = "block";
+  $("tripPresentation").hidden = true;
   renderPins();
   if (wasOpen) {
     goHome();
@@ -95,8 +96,6 @@ export function openTrip(trip) {
   $("dTitle").textContent = trip.title;
   $("dDate").textContent = formatRange(trip);
   $("dText").textContent = trip.description || "";
-
-  renderTripGallery(trip);
 
   const placesContainer = $("dPlaces");
   placesContainer.replaceChildren();
@@ -119,40 +118,108 @@ export function openTrip(trip) {
   $("detailView").classList.add("show");
   renderPins();
   flyTo(boxForTrip(trip));
+  renderTripGallery(trip);
+}
+
+function createPresentationMapSvg(trip) {
+  const mapSvg = $("mapSvg").cloneNode(true);
+  mapSvg.removeAttribute("id");
+  mapSvg.removeAttribute("class");
+  mapSvg.style.transform = `translate(${state.tx}px,${state.ty}px) scale(${state.scale})`;
+  mapSvg.style.transformOrigin = "center";
+  mapSvg.style.setProperty("--inv", 1 / state.scale);
+  const map = $("map");
+  const rect = map ? map.getBoundingClientRect() : null;
+  if (rect) {
+    mapSvg.style.setProperty("--px", 1 / (Math.min(rect.width / 1200, rect.height / 650) * state.scale));
+  }
+  mapSvg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+
+  mapSvg.querySelectorAll(".pin").forEach((pin) => {
+    if (pin.dataset.tripId !== trip.id) {
+      pin.remove();
+      return;
+    }
+
+    pin.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openTrip(trip);
+    });
+  });
+
+  return mapSvg;
+}
+
+function showPresentationMap(trip) {
+  const main = $("tripMainImage");
+  const mapContainer = $("tripMainMap");
+
+  main.hidden = true;
+  mapContainer.hidden = false;
+  mapContainer.textContent = "";
+  mapContainer.append(createPresentationMapSvg(trip));
 }
 
 function renderTripGallery(trip) {
-  const gallery = $("dGallery");
-  gallery.replaceChildren();
+  const presentation = $("tripPresentation");
+  const main = $("tripMainImage");
+  const counter = $("imageCounter");
+  const thumbnails = $("presentationThumbnails");
+  thumbnails.replaceChildren();
+
   const images = Array.isArray(trip.images) ? trip.images.filter(isImagePath) : [];
+  const mapButton = document.createElement("button");
+  mapButton.type = "button";
+  mapButton.className = "trip-thumbnail trip-thumbnail-map active";
+  mapButton.setAttribute("aria-label", "Reisekarte anzeigen");
+
+  mapButton.append(createPresentationMapSvg(trip));
+
+  thumbnails.append(mapButton);
+
   if (!images.length) {
-    gallery.hidden = true;
+    presentation.hidden = false;
+    presentation.dataset.available = "true";
+    showPresentationMap(trip);
+    counter.textContent = `1 / 1`;
     return;
   }
 
-  gallery.hidden = false;
+  presentation.dataset.available = "true";
   const cover = images.includes(trip.coverImage) ? trip.coverImage : images[0];
-  const main = document.createElement("img");
-  main.className = "trip-cover";
-  main.src = imageUrl(cover);
-  main.alt = `${trip.title} – Titelbild`;
+  let selectedIndex = -1;
+  main.hidden = true;
+  $("tripMainMap").hidden = false;
+  showPresentationMap(trip);
+  counter.textContent = `1 / ${images.length + 1}`;
 
-  const thumbnails = document.createElement("div");
-  thumbnails.className = "trip-thumbnails";
-  images.forEach((name) => {
+  mapButton.addEventListener("click", () => {
+    selectedIndex = -1;
+    showPresentationMap(trip);
+    counter.textContent = `1 / ${images.length + 1}`;
+    thumbnails.querySelectorAll(".trip-thumbnail").forEach((thumbnail) => {
+      thumbnail.classList.toggle("active", thumbnail === mapButton);
+    });
+  });
+
+  images.forEach((name, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "trip-thumbnail";
-    button.classList.toggle("active", name === cover);
-    button.setAttribute("aria-label", name === cover ? "Titelbild" : "Foto anzeigen");
+    button.classList.toggle("active", false);
+    button.setAttribute("aria-label", index === selectedIndex ? "Titelbild" : "Foto anzeigen");
 
     const image = document.createElement("img");
     image.src = imageUrl(name);
     image.alt = "";
     button.append(image);
     button.addEventListener("click", () => {
+      selectedIndex = index;
+      main.hidden = false;
+      $("tripMainMap").hidden = true;
       main.src = imageUrl(name);
-      main.alt = `${trip.title} – Foto`;
+      main.alt = `${trip.title} – Foto ${index + 1}`;
+      counter.textContent = `${index + 2} / ${images.length + 1}`;
       thumbnails.querySelectorAll(".trip-thumbnail").forEach((thumbnail) => {
         thumbnail.classList.toggle("active", thumbnail === button);
       });
@@ -160,7 +227,7 @@ function renderTripGallery(trip) {
     thumbnails.append(button);
   });
 
-  gallery.append(main, thumbnails);
+  presentation.hidden = false;
 }
 
 function field(labelText, inputElement) {
@@ -343,6 +410,11 @@ function openForm(trip = null) {
 }
 
 export function initUi() {
+  window.addEventListener("reisekarte:open-trip", (event) => {
+    const trip = state.trips.find((item) => item.id === event.detail.tripId);
+    if (trip) openTrip(trip);
+  });
+
   $("back").onclick = showList;
   document.querySelectorAll(".filter").forEach((button) => {
     button.addEventListener("click", () => {

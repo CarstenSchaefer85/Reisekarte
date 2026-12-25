@@ -41,6 +41,14 @@
             <g id="pickLayer"></g>
           </svg>
           <div class="map-status" id="mapStatus">Detaillierte Ländergrenzen</div>
+          <div class="trip-presentation" id="tripPresentation" hidden>
+            <div class="trip-main-image">
+              <img id="tripMainImage" alt="">
+              <div class="trip-main-map" id="tripMainMap" hidden></div>
+              <span class="image-counter" id="imageCounter"></span>
+            </div>
+            <div class="trip-thumbnails presentation-thumbnails" id="presentationThumbnails"></div>
+          </div>
           <div class="pick-banner" id="pickBanner" hidden>📍 Auf die Karte klicken, um den Ort zu setzen <button class="btn" id="pickCancel">Abbrechen</button></div>
           <div class="controls">
             <button class="zoom" id="zin" aria-label="Karte vergrößern">+</button>
@@ -73,7 +81,6 @@
           <div class="eyebrow" id="dPerson"></div>
           <h2 id="dTitle"></h2>
           <div class="date" id="dDate"></div>
-          <div class="trip-gallery" id="dGallery" hidden></div>
           <p id="dText"></p>
           <div class="place-list" id="dPlaces"></div>
           <div class="detail-actions">
@@ -152,6 +159,6 @@
 
     <input id="fileInput" type="file" accept=".json,application/json" hidden>
     <script src="vendor/topojson-client.min.js"></script>
-    <script type="module" src="js/app.js?v=20261224"></script>
+    <script type="module" src="js/app.js?v=20261225"></script>
   </body>
 </html>

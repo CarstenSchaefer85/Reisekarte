@@ -46,7 +46,7 @@ function routePath(places) {
 
 function makePin(trip, place, label, dim) {
   const [x, y] = projectLonLat(place.longitude, place.latitude);
-  const group = svgEl("g", { class: "pin", role: "button", tabindex: "0", "aria-label": `${trip.title}, ${place.name}` });
+  const group = svgEl("g", { class: "pin", "data-trip-id": trip.id, role: "button", tabindex: "0", "aria-label": `${trip.title}, ${place.name}` });
   placeAt(group, x, y);
   if (dim) {
     group.style.opacity = ".5";
@@ -66,9 +66,14 @@ function makePin(trip, place, label, dim) {
   }
 
   const open = () => {
-    if (!state.picking && state.currentId !== trip.id && openTripCallback) {
+    if (state.picking || state.currentId === trip.id) return;
+
+    if (openTripCallback) {
       openTripCallback(trip);
+      return;
     }
+
+    window.dispatchEvent(new CustomEvent("reisekarte:open-trip", { detail: { tripId: trip.id } }));
   };
 
   group.addEventListener("click", open);
@@ -187,18 +192,28 @@ export function goHome() {
   flyTimer = setTimeout(() => svg.classList.remove("animating"), 700);
 }
 
+export function calculateFlyTransform(box, width, height) {
+  const k = Math.min(width / 1200, height / 650);
+  const [x1, y1] = projectLonLat(box[0], box[3]);
+  const [x2, y2] = projectLonLat(box[2], box[1]);
+  const scale = Math.min(MAX_ZOOM, .9 * Math.min(width / ((x2 - x1) * k), height / ((y2 - y1) * k)));
+
+  return {
+    scale,
+    tx: -scale * ((x1 + x2) / 2 - 600) * k,
+    ty: -scale * ((y1 + y2) / 2 - 325) * k
+  };
+}
+
 export function flyTo(box) {
   const map = $("map");
   if (!map) return;
 
   const rect = map.getBoundingClientRect();
-  const k = Math.min(rect.width / 1200, rect.height / 650);
-  const [x1, y1] = projectLonLat(box[0], box[3]);
-  const [x2, y2] = projectLonLat(box[2], box[1]);
-
-  state.scale = Math.min(MAX_ZOOM, .9 * Math.min(rect.width / ((x2 - x1) * k), rect.height / ((y2 - y1) * k)));
-  state.tx = -state.scale * ((x1 + x2) / 2 - 600) * k;
-  state.ty = -state.scale * ((y1 + y2) / 2 - 325) * k;
+  const transform = calculateFlyTransform(box, rect.width, rect.height);
+  state.scale = transform.scale;
+  state.tx = transform.tx;
+  state.ty = transform.ty;
 
   const svg = $("mapSvg");
   if (!svg) return;
