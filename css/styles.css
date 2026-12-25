@@ -540,21 +540,40 @@ h1 {
 }
 
 .presentation-thumbnails {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(96px, 1fr));
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: flex-start;
   gap: 8px;
-  height: 150px;
-  padding: 10px;
+  height: 130px;
+  padding: 10px 10px 16px;
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
   background: #172019;
 }
 
 .presentation-thumbnails .trip-thumbnail {
-  width: auto;
-  height: 130px;
-  flex: none;
+  flex: 0 0 170px;
+  width: 170px;
+  height: 110px;
   border: 2px solid transparent;
   border-radius: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #aab6af #172019;
+}
+
+.presentation-thumbnails::-webkit-scrollbar {
+  height: 8px;
+}
+
+.presentation-thumbnails::-webkit-scrollbar-track {
+  background: #172019;
+}
+
+.presentation-thumbnails::-webkit-scrollbar-thumb {
+  background: #aab6af;
+  border: 2px solid #172019;
+  border-radius: 999px;
 }
 
 .presentation-thumbnails .trip-thumbnail.active {
@@ -971,11 +990,15 @@ dialog::backdrop {
 
   .presentation-thumbnails {
     display: flex;
+    flex-flow: row nowrap;
     grid-template-columns: none;
+    overflow-x: auto;
+    overflow-y: hidden;
   }
 
   .presentation-thumbnails .trip-thumbnail {
-    flex: 0 0 96px;
-    width: 96px;
+    flex: 0 0 128px;
+    width: 128px;
+    height: 88px;
   }
 }
